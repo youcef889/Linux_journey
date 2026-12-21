@@ -3,6 +3,7 @@ local_backend: true
 backend:
   name: git-gateway
   branch: main
+
 media_folder: static/images/uploads
 public_folder: /images/uploads
 
@@ -20,15 +21,18 @@ collections:
     folder: content/Tutorials
     create: true
     path: "{{slug}}/index"
-    media_folder: ''
-    public_folder: ''
+    media_folder: ""
+    public_folder: ""
     fields:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Slug", name: "slug", widget: "string", required: false, hint: "Auto-generated from title if left empty" }
       - { label: "Description", name: "description", widget: "text" }
+      - { label: "Summary", name: "summary", widget: "text", required: false }
       - { label: "Date", name: "date", widget: "datetime" }
+      - { label: "Last Modified", name: "lastmod", widget: "datetime", required: false }
       - { label: "Tags", name: "tags", widget: "list", default: [] }
       - { label: "Categories", name: "categories", widget: "list", default: [] }
+      - { label: "Keywords", name: "keywords", widget: "list", required: false, default: [] }
       - { label: "Draft", name: "draft", widget: "boolean", default: false }
       - { label: "Featured Image", name: "featured", widget: "image", required: false, hint: "e.g. featured.png / featured.jpg" }
       - { label: "Body", name: "body", widget: "markdown" }
@@ -41,15 +45,18 @@ collections:
     folder: content/Linux
     create: true
     path: "{{slug}}/index"
-    media_folder: ''
-    public_folder: ''
+    media_folder: ""
+    public_folder: ""
     fields:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Slug", name: "slug", widget: "string", required: false }
       - { label: "Description", name: "description", widget: "text" }
+      - { label: "Summary", name: "summary", widget: "text", required: false }
       - { label: "Date", name: "date", widget: "datetime" }
+      - { label: "Last Modified", name: "lastmod", widget: "datetime", required: false }
       - { label: "Tags", name: "tags", widget: "list", default: [] }
       - { label: "Categories", name: "categories", widget: "list", default: [] }
+      - { label: "Keywords", name: "keywords", widget: "list", required: false, default: [] }
       - { label: "Draft", name: "draft", widget: "boolean", default: false }
       - { label: "Featured Image", name: "featured", widget: "image", required: false }
       - { label: "Body", name: "body", widget: "markdown" }
@@ -62,15 +69,18 @@ collections:
     folder: content/blog
     create: true
     path: "{{slug}}/index"
-    media_folder: ''
-    public_folder: ''
+    media_folder: ""
+    public_folder: ""
     fields:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Slug", name: "slug", widget: "string", required: false }
       - { label: "Description", name: "description", widget: "text" }
+      - { label: "Summary", name: "summary", widget: "text", required: false }
       - { label: "Date", name: "date", widget: "datetime" }
+      - { label: "Last Modified", name: "lastmod", widget: "datetime", required: false }
       - { label: "Tags", name: "tags", widget: "list", default: [] }
       - { label: "Categories", name: "categories", widget: "list", default: [] }
+      - { label: "Keywords", name: "keywords", widget: "list", required: false, default: [] }
       - { label: "Draft", name: "draft", widget: "boolean", default: false }
       - { label: "Featured Image", name: "featured", widget: "image", required: false }
       - { label: "Body", name: "body", widget: "markdown" }
@@ -87,28 +97,24 @@ collections:
         fields:
           - { label: "Title", name: "title", widget: "string" }
           - { label: "Body", name: "body", widget: "markdown" }
-
       - label: "About"
         name: "about"
         file: "content/about.md"
         fields:
           - { label: "Title", name: "title", widget: "string" }
           - { label: "Body", name: "body", widget: "markdown" }
-
       - label: "Contact Us"
         name: "contact"
         file: "content/contact_us.md"
         fields:
           - { label: "Title", name: "title", widget: "string" }
           - { label: "Body", name: "body", widget: "markdown" }
-
       - label: "Privacy Policy"
         name: "privacy"
         file: "content/privacy-policy.md"
         fields:
           - { label: "Title", name: "title", widget: "string" }
           - { label: "Body", name: "body", widget: "markdown" }
-
       - label: "Terms"
         name: "terms"
         file: "content/terms.md"
