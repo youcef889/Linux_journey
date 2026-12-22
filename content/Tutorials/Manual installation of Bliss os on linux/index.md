@@ -1,7 +1,13 @@
 ---
-description: Run Android on your Linux PC with Bliss OS. This guide covers ISO
-  download, GRUB setup, data partition creation, and troubleshooting — tested on
-  x86_64.
+title: Install Bliss OS on Linux with GRUB (No USB Needed)
+slug: install-bliss-os-linux
+description: Install Bliss OS on Linux without a USB drive or repartitioning.
+  GApps vs FOSS, GRUB entries, root access and boot loop fixes.
+summary: Manual installation guide for Bliss OS on Linux. Covers ISO download,
+  GRUB configuration, data setup, kernel boot parameters, root access and common
+  troubleshooting steps.
+date: 2025-08-17T11:48:21+01:00
+lastmod: 2026-12-22
 tags:
   - android-x86
   - Kernel
@@ -9,39 +15,35 @@ categories:
   - Android
   - Operating Systems
 draft: false
-summary: Manual installation guide for Bliss OS on Linux. Covers ISO download,
-  GRUB configuration, data partition setup, kernel boot parameters, and common
-  troubleshooting steps.
 robots: index, follow
 keywords:
   - bliss os install linux
   - bliss os grub manual install
   - android x86 linux grub boot
   - bliss os without usb linux
+  - bliss os foss vs gapps
+  - bliss os root
   - android on pc linux
-slug: install-bliss-os-linux
-lastmod: 2026-07-21
-title: "Install Bliss OS on Linux: Step-by-Step GRUB Guide (2025)"
-date: 2025-08-17T11:48:21+01:00
 ---
 
 
 ## Manual Installation of Bliss OS on Linux
 
-![Bliss OS Android 14 running on a Linux PC after manual GRUB installation](mpv-shot0002.jpg "Bliss OS running on Linux after a successful manual GRUB installation")
+![Bliss OS running on a Linux PC after manual GRUB installation](mpv-shot0002.jpg "Bliss OS running on Linux after a successful manual GRUB installation")
 
+**Quick steps:** download the ISO → copy the boot files to `/blissos` → create the data folder → add the GRUB entries → update GRUB and reboot.
 
 ### What is Bliss OS?
 
-Bliss OS is a powerful Android x86 operating system designed to run natively on PCs and laptops. Unlike an emulator such as Android Studio AVD or Genymotion, Bliss OS boots directly from your GRUB menu and runs Android on bare metal — giving you full hardware performance without virtualization overhead.
+Bliss OS is an Android-x86 based operating system designed to run natively on PCs and laptops. Unlike an emulator such as Android Studio AVD or Genymotion, it boots directly from your GRUB menu and runs Android on bare metal, without virtualization overhead.
 
-It is built on top of the Android-x86 project and maintained by the BlissROM team. You can use it to run Android apps directly on your Linux PC, test apps in a real Android environment, or just experience Android on desktop hardware.
+It is built on top of the Android-x86 project and maintained by the BlissLabs team. You can use it to run Android apps on your PC, test apps in a real Android environment, or try Android on desktop hardware.
 
 **Why install Bliss OS manually instead of using a USB?**
-The USB installer method creates a separate boot partition. The manual GRUB method covered here is cleaner for Linux users: you extract the ISO to a directory on your existing filesystem and add a GRUB entry — no repartitioning, no USB drive needed.
+With the manual GRUB method, you extract the ISO to a directory on your existing filesystem and add a GRUB entry: no repartitioning and no USB drive.
 
 {{< alert >}}
-**Warning:** Not all apps you install on Bliss OS will work smoothly. Apps that rely heavily on sensors (GPS, gyroscope) or Widevine DRM (Netflix, Disney+) may not function correctly.
+**Warning:** Not all apps will work smoothly on Bliss OS. Apps that rely on sensors (GPS, gyroscope) or Widevine DRM (Netflix, Disney+) may not function correctly.
 {{< /alert >}}
 
 ---
@@ -52,16 +54,14 @@ Go to the official download page: [BlissOS-x86 on SourceForge](https://sourcefor
 
 ### Choosing the Right Bliss OS Version
 
-Bliss OS releases are tied to Android versions. Here is a quick reference:
-
 | Version | Android Version | API Level |
 |---|---|---|
-| **BlissOS 16** | Android 14 (Upside Down Cake) | 34 |
-| **BlissOS 15** | Android 13 (Tiramisu) | 33 |
-| **BlissOS 14** | Android 12 (Snow Cone) | 31 |
-| **BlissOS Zenith** | Android 10 (Q) | 29 |
+| **BlissOS 17** | Android 14 | 34 |
+| **BlissOS 16** | Android 13 | 33 |
+| **BlissOS 15** | Android 12L | 32 |
+| **BlissOS 14** | Android 11 | 30 |
 
-**Recommended:** BlissOS 16 (Android 14) unless you need a specific API level for app compatibility.
+This guide uses **BlissOS 16** (Android 13). Newer builds exist, including v20.2 alpha builds, which are not a good choice for daily use. Older builds no longer receive updates.
 
 ### GApps vs FOSS — Which Variant to Download?
 
@@ -69,26 +69,24 @@ Bliss OS releases are tied to Android versions. Here is a quick reference:
 |---|---|---|
 | **Google Play Store** | ✅ Pre-installed | ❌ Not included |
 | **Google Services** | ✅ Play Services, GMS | ❌ |
-| **Open-Source Focus** | ❌ Includes proprietary apps | ✅ FOSS apps only |
+| **Open-Source Focus** | ❌ Includes proprietary apps | ✅ No Google apps |
 | **Alternative Stores** | ❌ Play Store is primary | ✅ F-Droid, Aurora Store |
 | **MicroG Support** | ❌ | ⚠️ Optional / user-installed |
-| **Privacy** | 🔻 Lower (Google telemetry) | 🔺 Higher (no tracking) |
+| **Privacy** | 🔻 Lower (Google telemetry) | 🔺 Higher (no Google services) |
 
 #### GApps Variant
-Includes Google Play Store, Gmail, YouTube, Maps, Drive, and Google Mobile Services (GMS). Required for apps that depend on Google APIs such as banking apps and most games.
+Includes the Google Play Store and Google Mobile Services (GMS). Needed for apps that depend on Google APIs.
 
-**Best for:** Users who need full Android app compatibility and rely on the Google ecosystem.
+**Best for:** users who rely on the Google ecosystem.
 
-Look for filenames labeled `GApps`, `with GMS`, or `Google Play`.
-Example: `BlissOS-16-x86_64-GApps-*.iso`
+Look for filenames labeled `gapps`.
 
 #### FOSS Variant
-Ships with no proprietary Google apps. Comes with open-source alternatives: [F-Droid](https://f-droid.org/) and [Aurora Store](https://auroraoss.com/) as app stores, and optionally MicroG as a lightweight Google Services replacement.
+Ships without proprietary Google apps and uses open-source app stores such as [F-Droid](https://f-droid.org/) and [Aurora Store](https://auroraoss.com/).
 
-**Best for:** Privacy-focused users and devices with limited resources.
+**Best for:** privacy-focused users.
 
-Look for filenames labeled `FOSS`, `without GApps`, or `vanilla`.
-Example: `BlissOS-16-x86_64-FOSS-*.iso`
+Look for filenames labeled `foss` or `vanilla`.
 
 ---
 
@@ -101,10 +99,11 @@ For this guide I use the GApps variant: `Bliss-v16.9.4-x86_64-OFFICIAL-gapps-202
 Before starting, make sure you have:
 
 - A Linux system with **x86_64** architecture
-- At least **4 GB of RAM** (8 GB recommended for a smooth experience)
-- **GRUB** as your bootloader (GRUB 2)
+- At least **4 GB of RAM** (8 GB recommended)
+- **GRUB 2** as your bootloader
 - **p7zip** installed (`sudo apt install p7zip-full` on Debian/Ubuntu, `sudo xbps-install p7zip` on Void Linux)
-- The root partition formatted as **ext4** (see the note on NTFS in Step 3)
+- An **ext4** filesystem for `/blissos`. Bliss OS may not boot from Btrfs, XFS or ZFS
+- **Secure Boot** disabled if your system refuses to load the Android kernel
 
 ---
 
@@ -116,34 +115,32 @@ Before starting, make sure you have:
 sudo mkdir /blissos
 ```
 
-**2. Extract the ISO using 7z:**
+**2. Extract the ISO into a temporary folder:**
 
 ```bash
-7z x Bliss-v16.9.4-x86_64-OFFICIAL-gapps-20240220.iso
+7z x Bliss-v16.9.4-x86_64-OFFICIAL-gapps-20240220.iso -oblissos-iso
 ```
 
 **3. Copy the boot files to /blissos:**
 
 ```bash
-sudo cp initrd.img  kernel system.efs /blissos/
+cd blissos-iso
+sudo cp initrd.img kernel system.efs /blissos/
 ```
 
-These three files are what GRUB needs to boot Bliss OS:
+These three files are what Bliss OS needs to boot:
+
 - `kernel` — the Android-x86 Linux kernel
 - `initrd.img` — the initial RAM disk that loads the Android environment
--  `system.efs`  —  essentially the Android system partition image
-**4. Create the data directory and generate the data image:**
+- `system.efs` — the Android system image (some builds name it `system.sfs`)
+
+**4. Create the data directory:**
 
 ```bash
 sudo mkdir /blissos/data
-cd /blissos/data
-sudo dd if=/dev/zero of=data.img bs=1 count=0 seek=8G
-sudo mkfs.ext4 -F data.img
 ```
 
-The `data.img` file acts as Android's internal storage — it stores your apps, settings, and user data. The `dd` command creates a sparse 8 GB file without actually writing 8 GB to disk.
-
-> **Note on NTFS / non-ext4 filesystems:** The `/blissos/data` directory approach only works on ext4 partitions. If your root filesystem is NTFS, btrfs, or you are experiencing a boot loop, you must use the `data.img` method shown above instead of a bare directory.
+This folder stores your apps, settings and user data. If you get a boot loop, use a `data.img` file instead (see [Troubleshooting](#troubleshooting)).
 
 ---
 
@@ -175,7 +172,7 @@ menuentry "BlissOS (Intel GPU) w/ FFMPEG" {
 menuentry "BlissOS PC-Mode (Default)" {
     set SOURCE_NAME="blissos"
     search --set=root --file /$SOURCE_NAME/kernel
-    linux /$SOURCE_NAME/kernel quiet root=/dev/ram0 SRC=/$SOURCE_NAME
+    linux /$SOURCE_NAME/kernel PC_MODE=1 quiet root=/dev/ram0 SRC=/$SOURCE_NAME
     initrd /$SOURCE_NAME/initrd.img
 }
 
@@ -192,30 +189,36 @@ menuentry "BlissOS PC-Mode (Intel GPU)" {
 | Parameter | What It Does |
 |---|---|
 | `SRC=/blissos` | Tells Android-x86 where to find its system files |
-| `root=/dev/ram0` | Boots Android from RAM (standard for Android-x86) |
-| `FFMPEG_CODEC=1` | Enables hardware-accelerated video decoding via FFmpeg |
-| `FFMPEG_PREFER_C2=1` | Uses the newer Codec 2.0 API for better media performance |
-| `HWC=drm_minigbm_celadon` | Sets the Hardware Composer for Intel GPUs |
-| `GRALLOC=minigbm` | Uses the minigbm graphics memory allocator (required for Intel) |
-| `PC_MODE=1` | Enables PC-style window management (taskbar, resizable windows) |
-| `quiet` | Suppresses kernel boot messages for a cleaner boot screen |
+| `root=/dev/ram0` | Boots Android from the RAM disk |
+| `FFMPEG_CODEC=1` | Enables FFmpeg media codecs |
+| `FFMPEG_PREFER_C2=1` | Prefers the Codec 2.0 FFmpeg codecs |
+| `HWC=drm_minigbm_celadon` | Selects the Hardware Composer for Intel GPUs |
+| `GRALLOC=minigbm` | Selects the minigbm graphics memory allocator |
+| `PC_MODE=1` | Enables PC-style behavior |
+| `quiet` | Hides most kernel boot messages |
 
 **Which entry should you use?**
+
 - **Default entries** — try these first on AMD/NVIDIA systems or if you are unsure
-- **Intel GPU entries** — use these if you have an Intel integrated GPU (most laptops)
-- **PC-Mode** — adds a taskbar and resizable app windows, closer to a desktop experience
+- **Intel GPU entries** — use these with Intel integrated graphics
+- **PC-Mode** — closer to a desktop experience
 
 ---
 
 ## Step 5 — Update GRUB and Reboot
 
-**Update your GRUB configuration:**
+**Update your GRUB configuration with the command for your distribution:**
 
 ```bash
+# Debian, Ubuntu, Linux Mint
 sudo update-grub
-```
 
-You should see a line like `Found BlissOS (Default) w/ FFMPEG` in the output, confirming GRUB detected the new entries.
+# Void, Arch
+sudo grub-mkconfig -o /boot/grub/grub.cfg
+
+# Fedora (only if /blissos is on ext4)
+sudo grub2-mkconfig -o /boot/grub2/grub.cfg
+```
 
 **Reboot your system:**
 
@@ -223,7 +226,15 @@ You should see a line like `Found BlissOS (Default) w/ FFMPEG` in the output, co
 sudo reboot
 ```
 
-At the GRUB menu, select your preferred Bliss OS entry. The first boot takes 1–2 minutes while Android initializes. You will then go through the standard Android setup wizard. If you chose the GApps variant, sign into your Google account to access the Play Store.
+At the GRUB menu, select your preferred Bliss OS entry. The first boot can take a few minutes. You will then go through the Android setup wizard. With the GApps variant, sign in to your Google account to access the Play Store.
+
+---
+
+## Is Bliss OS Rooted?
+
+Some BlissOS 16 builds include **KernelSU**. Open the KernelSU app and grant root only to apps you trust.
+
+Root access has been [reported broken](https://github.com/BlissRoms-x86/support/issues/99) on the v16.9.7 GApps build of September 2024, while v16.9.6 worked for that user.
 
 ---
 
@@ -231,58 +242,66 @@ At the GRUB menu, select your preferred Bliss OS entry. The first boot takes 1�
 
 ### Black screen after selecting Bliss OS in GRUB
 
-- Try the **Intel GPU** entry if you are on Intel integrated graphics
-- Add `nomodeset` to the kernel parameters to disable KMS: edit the line starting with `linux` in `40_custom` and append `nomodeset` before `quiet`
-- Make sure `kernel`, `initrd.img`, and `ramdisk.img` are all present in `/blissos/`
+- Try the **Intel GPU** entry if you have Intel integrated graphics
+- Add `nomodeset` before `quiet` on the `linux` line, then update GRUB
+- Make sure `kernel`, `initrd.img` and `system.efs` are all in `/blissos/`
 
 ### Boot loop (keeps restarting Android)
 
-This is almost always a data partition issue. Make sure you created `data.img` correctly:
+Replace the data folder with a disk image. **This erases any Android data in the folder.**
 
 ```bash
-sudo ls -lh /blissos/data/data.img
+sudo rm -r /blissos/data
+sudo truncate -s 8G /blissos/data.img
+sudo mkfs.ext4 -F /blissos/data.img
 ```
+**Folder or image file?**
 
-If the file is missing or 0 bytes, recreate it:
+- **`data` folder (recommended on ext4):** uses the free space on your partition.
+- **`data.img` file:** a virtual disk with a fixed maximum size (8 GB here). Use it if the folder causes a boot loop. It takes real disk space only as data is written.
 
-```bash
-sudo dd if=/dev/zero of=/blissos/data/data.img bs=1 count=0 seek=8G
-sudo mkfs.ext4 -F /blissos/data/data.img
-```
-
+Use one or the other. Never put `data.img` inside the `data` folder.
 ### GRUB does not show the Bliss OS entries
 
-Run `sudo update-grub` again and look at the output. If the entries are not found, check that the file `/blissos/kernel` exists and that `/etc/grub.d/40_custom` is executable:
+Make sure `/etc/grub.d/40_custom` is executable, then run your GRUB update command from Step 5 again:
 
 ```bash
 sudo chmod +x /etc/grub.d/40_custom
-sudo update-grub
 ```
 
 ### Touchpad / mouse not working inside Bliss OS
 
-Add `INPUT_FIXES=1` to the kernel parameters line in your GRUB entry.
+Try adding `INPUT_FIXES=1` to the `linux` line in your GRUB entry.
 
 ### Apps crashing or not installing
 
-Some Play Store apps block x86 devices. Install [Aurora Store](https://auroraoss.com/) from within Bliss OS to bypass device checks, or use ADB sideloading.
+Some apps don't support x86 devices. Try [Aurora Store](https://auroraoss.com/) or ADB sideloading.
 
 ---
 
 ## Verify It's Working
 
-Once Bliss OS boots successfully, confirm everything is working:
+Once Bliss OS boots, check the following:
 
-1. **Display** — the screen should render at your native resolution. If it looks stretched, go to Settings → Display → Screen Resolution.
-2. **Network** — open the browser and load a webpage. Wi-Fi should work out of the box if your card is supported.
+1. **Display** — the screen should use your native resolution.
+2. **Network** — open the browser and load a webpage.
 3. **Google Play** (GApps variant) — sign in and install a test app.
-4. **Video playback** — play a YouTube video to confirm FFmpeg hardware decoding is active (smooth 1080p without high CPU usage).
+4. **Video playback** — play a YouTube video and check that it runs smoothly.
+
+---
+
+## How to Uninstall Bliss OS
+
+Remove the Bliss OS entries from `/etc/grub.d/40_custom`, update GRUB, then delete the folder. **This erases your Android data.**
+
+```bash
+sudo rm -r /blissos
+```
 
 ---
 
 ## Summary
 
-You now have Bliss OS installed on your Linux PC without a USB drive or repartitioning. The key steps were: extracting the ISO to `/blissos`, creating a `data.img` for persistent Android storage, and adding GRUB entries with the right kernel parameters for your GPU.
+You now have Bliss OS on your Linux PC without a USB drive or repartitioning. You copied the boot files to `/blissos`, created a data folder for persistent storage and added GRUB entries for your hardware.
 
-If you run into issues not covered here, the [BlissOS XDA thread](https://forum.xda-developers.com/) and the official [BlissOS Telegram group](https://t.me/BlissROMs) are the best places to get help.
-
+If you run into issues not covered here, the [BlissOS XDA thread](https://forum.xda-developers.com/) and the official [BlissOS Telegram group](https://t.me/BlissROMs) are good places to get help.
