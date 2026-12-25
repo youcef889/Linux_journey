@@ -1,169 +1,248 @@
 ---
-title: Picom Configuration Guide - X11 Compositor
+title: "Picom Config: picom.conf Example and Settings Explained"
+slug: picom-configuration
+description: Copy a picom.conf example with blur, shadows, rounded corners and
+  fading, then learn what each setting does and how to fix common problems.
+summary: A ready-to-copy picom.conf with shadows, fading, rounded corners and
+  blur, plus backends, window rules, animations and fixes for common problems.
 date: 2026-03-18T16:06:39+01:00
+lastmod: 2026-12-25T19:21:00.000+00:00
 tags:
   - x11
   - compositor
   - window-manager
 categories:
   - Desktop
-draft: false
-summary: Comprehensive reference for picom (X11 compositor) configuration.
-  Covers general settings, backend options, transparency, blur, and animations.
 keywords:
   - picom config
-  - x11 compositor
-  - picom transparency
-  - linux compositor
-slug: picom-configuration
-description: Complete guide to picom compositor configuration. Covers all
-  configuration parameters, backends, and visual effects.
+  - picom.conf example
+  - picom configuration
+  - picom blur
+draft: false
 ---
 
+Picom is a compositor for X11. It adds shadows, transparency, blur and animations to window managers such as dwm, i3 and bspwm. Below is a complete `picom.conf` you can copy, followed by an explanation of each part.
 
-Here is a comprehensive list of many configuration parameters for picom (a popular X11 compositor) — note: the available parameters may differ slightly between versions/forks (for example, the official version vs forks with extra features). Use this as a reference and always check your version’s man-page or sample config. ([picom.app][1])
+## Picom config example
 
----
-
-### General / Backend / Process behaviour
-
-| Parameter                                                  | Description                                                                        |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| `backend`                                                  | Choose rendering backend: `"xrender"`, `"glx"`, `"xr_glx_hybrid"` etc. ([Gist][2]) |
-| `config`                                                   | Path to config file (when launching via CLI) ([Linux Command Library][3])          |
-| `daemon`                                                   | Whether to fork into background after initialization ([config.phundrak.com][4])    |
-| `vsync`                                                    | Enable VSync to reduce tearing ([Gist][2])                                         |
-| `dbus`                                                     | Enable D-Bus control interface ([config.phundrak.com][4])                          |
-| `glx-no-stencil`, `glx-copy-from-front`, `glx-swap-method` | GLX-specific tuning options ([Gist][2])                                            |
-
----
-
-### Shadows
-
-| Parameter                                   | Description                                               |
-| ------------------------------------------- | --------------------------------------------------------- |
-| `shadow`                                    | Enable window shadows ([Gist][5])                         |
-| `shadow-radius`                             | Blur radius of shadows (in pixels) ([Gist][5])            |
-| `shadow-opacity`                            | Opacity (0.0-1.0) of shadows ([Gist][5])                  |
-| `shadow-offset-x`, `shadow-offset-y`        | Horizontal/vertical offsets of shadows ([Gist][5])        |
-| `shadow-red`, `shadow-green`, `shadow-blue` | Colour channels of shadow tint (0.0-1.0) ([Gist][5])      |
-| `shadow-exclude`                            | Rules to exclude certain windows from shadows ([Gist][5]) |
-| `xinerama-shadow-crop`                      | Crop shadows to monitor when using Xinerama ([Gist][5])   |
-
----
-
-### Fading / Transitions
-
-| Parameter                       | Description                                                            |
-| ------------------------------- | ---------------------------------------------------------------------- |
-| `fading`                        | Enable fading of windows (on open/close or opacity change) ([Gist][5]) |
-| `fade-in-step`, `fade-out-step` | Increment/decrement per step of fade (opacity change) ([Gist][5])      |
-| `no-fading-openclose`           | Disable fading on open/close events ([Linux Command Library][3])       |
-
----
-
-### Opacity / Dim / Inactive Windows
-
-| Parameter          | Description                                                          |
-| ------------------ | -------------------------------------------------------------------- |
-| `inactive-opacity` | Opacity for inactive windows (0.0-1.0) ([Linux Command Library][3])  |
-| `active-opacity`   | Opacity for active (focused) windows ([Gist][2])                     |
-| `opacity-rule`     | Specific rules mapping windows to an opacity value ([picom.app][1])  |
-| `inactive-dim`     | Dim factor for inactive windows (makes them darker) ([picom.app][1]) |
-
----
-
-### Rounded Corners / Borders
-
-| Parameter                 | Description                                                                              |
-| ------------------------- | ---------------------------------------------------------------------------------------- |
-| `corner-radius`           | Radius (in pixels) for rounding window corners ([freakybyte.github.io][6])               |
-| `rounded-corners-exclude` | Rules to exclude certain windows from having rounded corners ([freakybyte.github.io][6]) |
-| `round-borders`           | (Some forks) number of pixels for border rounding ([Gist][5])                            |
-| `round-borders-exclude`   | Rules to exclude windows from border rounding ([Gist][5])                                |
-
----
-
-### Blur / Background Blur
-
-| Parameter                 | Description                                                                                         |
-| ------------------------- | --------------------------------------------------------------------------------------------------- |
-| `blur-background`         | Whether to blur backgrounds of windows (semi-transparent/ARGB) ([config.phundrak.com][4])           |
-| `blur-background-frame`   | Whether to blur when the frame (decoration) is transparent/varying ([config.phundrak.com][4])       |
-| `blur-background-fixed`   | Use fixed strength blur rather than varying by opacity ([config.phundrak.com][4])                   |
-| `blur-method`             | Method for blur: `"none"`, `"box"`, `"gaussian"`, `"dual_kawase"`, `"kernel"` etc. ([picom.app][1]) |
-| `blur-size`               | Kernel size for blur (integer, depends on method) ([config.phundrak.com][4])                        |
-| `blur-deviation`          | Deviation for gaussian blur method (float) ([config.phundrak.com][4])                               |
-| `blur-strength`           | Strength for dual_kawase or other blur methods (integer) ([config.phundrak.com][4])                 |
-| `blur-kern`               | Explicit kernel definition for “kernel” method (string) ([picom.app][1])                            |
-| `blur-background-exclude` | Rules to prevent blur in certain windows ([config.phundrak.com][4])                                 |
-
----
-
-### Window Rules / Matching / Conditions
-
-| Parameter                | Description                                                                                         |
-| ------------------------ | --------------------------------------------------------------------------------------------------- |
-| `rules`                  | New-style list of rules `{ match = "..."; key = value; ... }` to apply on windows. ([picom.app][1]) |
-| `invert-color-include`   | (Experimental) windows to invert colours ([picom.app][1])                                           |
-| `crop-shadow-to-monitor` | Crop shadows for windows to monitor area via RandR ([picom.app][1])                                 |
-
----
-
-### Other Miscellaneous Parameters
-
-| Parameter                                    | Description                                                                                                |
-| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
-| `inactive-opacity-override`                  | Override opacity setting for inactive windows even if WM hints set something else ([picom.app][1])         |
-| `mark-wmwin-focused`, `mark-ovredir-focused` | Options for how to detect active/focused windows via window manager hints ([picom.app][1])                 |
-| `unredir-if-possible`                        | Unredirect full-screen/full-window windows for performance (depends on driver) ([freakybyte.github.io][6]) |
-| `xdisplay-name`, `refresh-rate` (deprecated) | X display and refresh rate options (note: `refresh-rate` is deprecated) ([Reddit][7])                      |
-
----
-
-### Example snippet of config
+Save this as `~/.config/picom/picom.conf`:
 
 ```conf
+# Backend
 backend = "glx";
 vsync = true;
+
+# Shadows
 shadow = true;
-shadow-radius = 10;
-shadow-opacity = 0.25;
-corner-radius = 8;
-rounded-corners-exclude = [ "class_g = 'Polybar'", "name = 'Notification'" ];
-blur-method = "dual_kawase";
-blur-strength = 4;
-blur-background = true;
-blur-background-exclude = [ "window_type = 'dock'", "_GTK_FRAME_EXTENTS@:c" ];
+shadow-radius = 12;
+shadow-opacity = 0.35;
+shadow-offset-x = -12;
+shadow-offset-y = -12;
+
+# Fading
 fading = true;
-fade-in-step = 0.08;
-fade-out-step = 0.08;
+fade-in-step = 0.03;
+fade-out-step = 0.03;
+fade-delta = 8;
+
+# Rounded corners
+corner-radius = 8;
+
+# Blur (visible behind transparent windows)
+blur-background = true;
+blur: {
+  method = "dual_kawase";
+  strength = 4;
+};
+
+# Per-window settings
 rules = (
-  { match = "class_g = 'Firefox'"; opacity = 0.9; },
-  { match = "name = 'Dialog'"; shadow = false; }
+  { match = "window_type = 'dock'";
+    shadow = false; corner-radius = 0; blur-background = false; },
+  { match = "class_g = 'firefox' && !focused";
+    opacity = 0.9; },
+  { match = "fullscreen";
+    corner-radius = 0; }
 );
 ```
 
----
+This configuration uses the current `rules` syntax. Check your version first:
 
-### Notes & Caveats
+```bash
+picom --version
+```
 
-* Some parameters may only apply to **forks** of picom (e.g., ones that added rounded-corners, dual_kawase blur, etc). Always check version / manpages.
-* Some features (especially blur, rounded corners) may cause performance issues depending on GPU/driver. Users on Reddit report slowdowns. ([Reddit][8])
-* If you mis-configure the config file (syntax errors, unsupported options) picom might fail to start or silently disable features.
-* There’s overlap/legacy options: older “inactive-opacity / active-opacity” vs new “rules” based approach — mixing both may produce unexpected results. ([picom.app][1])
-* If you rely on a **nested window manager** (like i3, dwm etc) and especially tiling, ensure that your settings (unredir-if-possible, vsync, backend) match your GPU/driver setup.
+Older releases don't support `rules` or animations.
 
----
+## Install picom
 
-If you like, I can **send you a full commented `picom.conf` template** (one with all major parameters commented out + explanations) tailored for use with dwm/tiling WM, so you can pick what you like. Would you like that?
+```bash
+# Void Linux
+sudo xbps-install -S picom
 
-[1]: https://picom.app/?utm_source=chatgpt.com "picom(1)"
-[2]: https://gist.github.com/scheckley/b91d7b50c7f372ba7107baf01127da3a?utm_source=chatgpt.com "picom default config · GitHub"
-[3]: https://linuxcommandlibrary.com/man/picom?utm_source=chatgpt.com "picom man | Linux Command Library"
-[4]: https://config.phundrak.com/picom?utm_source=chatgpt.com "Picom (deprecated) | Phundrak's Dotfiles"
-[5]: https://gist.github.com/girogio/9b3f489fd4babada00f1257847c0481b?utm_source=chatgpt.com "picom.conf · GitHub"
-[6]: https://freakybyte.github.io/dotfiles/desktopenvironment/picom/index.html?utm_source=chatgpt.com "Picom :: Reitis Punktdateien"
-[7]: https://www.reddit.com/r/linuxquestions/comments/tto2mq?utm_source=chatgpt.com "picom issues with libconfig"
-[8]: https://www.reddit.com/r/archlinux/comments/16gm4jy?utm_source=chatgpt.com "Why does picom drop my fps on my 144hz monitor from 144 to 100-105?"
+# Arch Linux
+sudo pacman -S picom
 
+# Debian and Ubuntu
+sudo apt install picom
+
+# Alpine Linux (community repository)
+doas apk add picom
+```
+
+## Config file location
+
+Without `--config`, picom looks for its configuration file in this order:
+
+1. `~/.config/picom.conf`
+2. `~/.config/picom/picom.conf`
+3. `/etc/xdg/picom.conf`
+4. `/etc/xdg/picom/picom.conf`
+
+A file in the first location takes priority over the second. To use another file:
+
+```bash
+picom --config /path/to/picom.conf
+```
+
+## Start and reload picom
+
+To start picom with dwm or another window manager launched from `~/.xinitrc`, add this line before the `exec` line:
+
+```bash
+picom --daemon
+```
+
+`daemon` only works on the command line. Setting it in the config file does nothing.
+
+To reload the configuration without restarting:
+
+```bash
+pkill -USR1 -x picom
+```
+
+If you're setting up dwm, see [how to install dwm and st on Void Linux](/tutorials/install-dwm-st-void-linux/).
+
+## Picom backends
+
+| Backend | When to use it |
+| --- | --- |
+| `glx` | OpenGL rendering. Much faster for blur, and needed for `dual_kawase` and custom shaders. Requires OpenGL 3.3. |
+| `xrender` | The default. A safe fallback for virtual machines, old GPUs or visual glitches. |
+
+## Picom blur methods
+
+| Method | Settings | Notes |
+| --- | --- | --- |
+| `dual_kawase` | `strength` (0 to 20) | Strong blur at a reasonable cost. |
+| `gaussian` | `size`, `deviation` | Smooth, but heavier at large sizes. |
+| `box` | `size` | Simple blur. |
+| `kernel` | `kernel` | Your own convolution matrix. |
+| `none` | | Disables blur. |
+
+Gaussian example:
+
+```conf
+blur: {
+  method = "gaussian";
+  size = 10;
+  deviation = 5.0;
+};
+```
+
+Blur only shows where a window is transparent. If you see no effect, lower that window's opacity.
+
+## Shadows, corners and fading
+
+| Setting | What it does |
+| --- | --- |
+| `shadow` | Turns shadows on. |
+| `shadow-radius` | Size of the shadow blur in pixels. |
+| `shadow-opacity` | Shadow strength, from 0 to 1. |
+| `shadow-offset-x`, `shadow-offset-y` | Shadow position. |
+| `shadow-color` | Shadow color as a hex string. |
+| `corner-radius` | Corner rounding in pixels. |
+| `fading` | Fades windows on open, close and opacity changes. |
+| `fade-in-step`, `fade-out-step` | Opacity change at each step. |
+| `fade-delta` | Milliseconds between steps. Lower is faster. |
+
+## Window rules
+
+Each rule has a `match` condition and the settings to apply. Rules are read from top to bottom, and the last value set wins.
+
+| Rule setting | What it does |
+| --- | --- |
+| `opacity` | Window opacity, from 0 to 1. |
+| `dim` | Darkens the window, from 0 to 1. |
+| `shadow` | Turns the shadow on or off. |
+| `corner-radius` | Sets the corner rounding. |
+| `blur-background` | Turns background blur on or off. |
+
+Common conditions include `class_g`, `name`, `window_type`, `focused` and `fullscreen`. To find a window's class or name, run this and click the window:
+
+```bash
+xprop WM_CLASS _NET_WM_NAME
+```
+
+For example, to dim windows that aren't focused:
+
+```conf
+{ match = "!focused && window_type = 'normal'"; dim = 0.15; }
+```
+
+Add it inside your existing `rules = ( ... );` list, separated from the other rules by a comma.
+
+### Moving from old options
+
+When `rules` is present, the older options below have no effect:
+
+| Old option | In a rule |
+| --- | --- |
+| `opacity-rule`, `active-opacity`, `inactive-opacity` | `opacity` |
+| `inactive-dim` | `dim` |
+| `shadow-exclude` | `shadow = false` |
+| `rounded-corners-exclude` | `corner-radius = 0` |
+| `blur-background-exclude` | `blur-background = false` |
+| `fade-exclude` | `fade = false` |
+| `wintypes` | `match = "window_type = '...'"` |
+
+## Picom animations
+
+To use animations for opening and closing windows, remove the fading lines and add:
+
+```conf
+animations = (
+  { triggers = [ "open", "show" ];
+    preset = "appear"; duration = 0.2; },
+  { triggers = [ "close", "hide" ];
+    preset = "disappear"; duration = 0.2; }
+);
+```
+
+Other presets include `slide-in`, `slide-out`, `fly-in`, `fly-out` and `geometry-change`. The last one is experimental.
+
+## Troubleshooting
+
+Start picom in a terminal to read its errors and warnings:
+
+```bash
+pkill -x picom
+picom --log-level=debug
+```
+
+**Screen tearing.** Set `vsync = true` and try the `glx` backend.
+
+**Stuttering or low frame rate.** Start picom with `--no-frame-pacing`.
+
+**High GPU or CPU use.** Disable blur first, then shadows. In a virtual machine, try `xrender` without blur.
+
+**Flickering with fullscreen windows.** Set `unredir-if-possible = false`.
+
+**Delayed updates on NVIDIA.** With the `glx` backend, try `xrender-sync-fence = true`.
+
+**Picom doesn't start.** Look for the line number in the error, and check for a missing semicolon or comma.
+
+## References
+
+- [picom man page](https://manpages.debian.org/testing/picom/picom.1.en.html)
+- [picom on GitHub](https://github.com/yshui/picom)
