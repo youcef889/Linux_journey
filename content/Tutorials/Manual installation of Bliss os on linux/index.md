@@ -7,7 +7,7 @@ summary: Manual installation guide for Bliss OS on Linux. Covers ISO download,
   GRUB configuration, data setup, kernel boot parameters, root access and common
   troubleshooting steps.
 date: 2025-08-17T11:48:21+01:00
-lastmod: 2026-12-22
+lastmod: 2026-12-25
 tags:
   - android-x86
   - Kernel
@@ -30,6 +30,10 @@ keywords:
 ## Manual Installation of Bliss OS on Linux
 
 ![Bliss OS running on a Linux PC after manual GRUB installation](mpv-shot0002.jpg "Bliss OS running on Linux after a successful manual GRUB installation")
+
+{{< alert >}}
+**Status (December 2026):** BlissLabs [paused public ISO releases](https://blissos.org/status.html) in August 2026. The builds on SourceForge are archives: they get no updates or official support, and will not upgrade to the next Bliss OS.
+{{< /alert >}}
 
 **Quick steps:** download the ISO → copy the boot files to `/blissos` → create the data folder → add the GRUB entries → update GRUB and reboot.
 
@@ -61,7 +65,7 @@ Go to the official download page: [BlissOS-x86 on SourceForge](https://sourcefor
 | **BlissOS 15** | Android 12L | 32 |
 | **BlissOS 14** | Android 11 | 30 |
 
-This guide uses **BlissOS 16** (Android 13). Newer builds exist, including v20.2 alpha builds, which are not a good choice for daily use. Older builds no longer receive updates.
+This guide uses **BlissOS 16** (Android 13). The v20.2 alpha builds are not a good choice for daily use.
 
 ### GApps vs FOSS — Which Variant to Download?
 
@@ -90,7 +94,7 @@ Look for filenames labeled `foss` or `vanilla`.
 
 ---
 
-For this guide I use the GApps variant: `Bliss-v16.9.4-x86_64-OFFICIAL-gapps-20240220.iso`
+For this guide I use the GApps variant: `Bliss-Go-v16.9.7-x86_64-OFFICIAL-gapps-20241012.iso`
 
 ---
 
@@ -102,7 +106,7 @@ Before starting, make sure you have:
 - At least **4 GB of RAM** (8 GB recommended)
 - **GRUB 2** as your bootloader
 - **p7zip** installed (`sudo apt install p7zip-full` on Debian/Ubuntu, `sudo xbps-install p7zip` on Void Linux)
-- An **ext4** filesystem for `/blissos`. Bliss OS may not boot from Btrfs, XFS or ZFS
+- An **ext4** filesystem for `/blissos`. On Btrfs, XFS or ZFS, Bliss OS may stop at `Detecting Android-x86...`, and a `data.img` file does not fix this
 - **Secure Boot** disabled if your system refuses to load the Android kernel
 
 ---
@@ -118,13 +122,14 @@ sudo mkdir /blissos
 **2. Extract the ISO into a temporary folder:**
 
 ```bash
-7z x Bliss-v16.9.4-x86_64-OFFICIAL-gapps-20240220.iso -oblissos-iso
+7z x Bliss-Go-v16.9.7-x86_64-OFFICIAL-gapps-20241012.iso -oblissos-iso
 ```
 
 **3. Copy the boot files to /blissos:**
 
 ```bash
 cd blissos-iso
+ls
 sudo cp initrd.img kernel system.efs /blissos/
 ```
 
@@ -132,7 +137,7 @@ These three files are what Bliss OS needs to boot:
 
 - `kernel` — the Android-x86 Linux kernel
 - `initrd.img` — the initial RAM disk that loads the Android environment
-- `system.efs` — the Android system image (some builds name it `system.sfs`)
+- `system.efs` — the Android system image (some builds name it `system.sfs`; if `ls` shows that name, copy it instead)
 
 **4. Create the data directory:**
 
@@ -220,6 +225,12 @@ sudo grub-mkconfig -o /boot/grub/grub.cfg
 sudo grub2-mkconfig -o /boot/grub2/grub.cfg
 ```
 
+**Check that the four entries were added** (on Fedora, use `/boot/grub2/grub.cfg`):
+
+```bash
+sudo grep -n "BlissOS" /boot/grub/grub.cfg
+```
+
 **Reboot your system:**
 
 ```bash
@@ -234,11 +245,15 @@ At the GRUB menu, select your preferred Bliss OS entry. The first boot can take 
 
 Some BlissOS 16 builds include **KernelSU**. Open the KernelSU app and grant root only to apps you trust.
 
-Root access has been [reported broken](https://github.com/BlissRoms-x86/support/issues/99) on the v16.9.7 GApps build of September 2024, while v16.9.6 worked for that user.
+Root access has been [reported broken](https://github.com/BlissRoms-x86/support/issues/99) on the v16.9.7 GApps build of September 2024, while v16.9.6 worked for that user. This guide uses a later v16.9.7 build (October 2024), so check that root works before relying on it.
 
 ---
 
 ## Troubleshooting
+
+### Stuck at `Detecting Android-x86...`
+
+The Bliss OS kernel probably cannot read the filesystem that holds `/blissos`. Put the `/blissos` folder on an ext4 partition.
 
 ### Black screen after selecting Bliss OS in GRUB
 
@@ -255,12 +270,14 @@ sudo rm -r /blissos/data
 sudo truncate -s 8G /blissos/data.img
 sudo mkfs.ext4 -F /blissos/data.img
 ```
+
 **Folder or image file?**
 
 - **`data` folder (recommended on ext4):** uses the free space on your partition.
 - **`data.img` file:** a virtual disk with a fixed maximum size (8 GB here). Use it if the folder causes a boot loop. It takes real disk space only as data is written.
 
 Use one or the other. Never put `data.img` inside the `data` folder.
+
 ### GRUB does not show the Bliss OS entries
 
 Make sure `/etc/grub.d/40_custom` is executable, then run your GRUB update command from Step 5 again:
