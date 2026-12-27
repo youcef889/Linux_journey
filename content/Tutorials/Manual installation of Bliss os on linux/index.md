@@ -3,13 +3,14 @@ title: Install Bliss OS on Linux with GRUB (No USB Needed)
 slug: install-bliss-os-linux
 description: Install Bliss OS on Linux without a USB drive or repartitioning.
   GApps vs FOSS, GRUB entries, root access and boot loop fixes.
-summary: Manual installation guide for Bliss OS on Linux. Covers ISO download,
-  GRUB configuration, data setup, kernel boot parameters, root access and common
-  troubleshooting steps.
+summary: Install Bliss OS on Linux without a USB drive or repartitioning.
+  GApps vs FOSS, GRUB entries, root access and boot loop fixes.
 date: 2025-08-17T11:48:21+01:00
 lastmod: 2026-12-25
 tags:
   - android-x86
+  - bliss-os
+  - grub
   - Kernel
 categories:
   - Android
@@ -26,10 +27,30 @@ keywords:
   - android on pc linux
 ---
 
+<!-- Complements the theme's Article JSON-LD with the article image and publisher. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "url": "https://linuxjourney.blog/tutorials/install-bliss-os-linux/",
+  "name": "Install Bliss OS on Linux with GRUB (No USB Needed)",
+  "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://linuxjourney.blog/tutorials/install-bliss-os-linux/featured.jpg",
+    "width": 1366,
+    "height": 768
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "My Linux Journey",
+    "url": "https://linuxjourney.blog/"
+  }
+}
+</script>
 
-## Manual Installation of Bliss OS on Linux
+Bliss OS can be installed on an x86_64 Linux PC directly from its ISO, without a USB drive or repartitioning. This guide walks through downloading the right build, copying the boot files, adding GRUB entries, and fixing the most common boot problems.
 
-![Bliss OS running on a Linux PC after manual GRUB installation](mpv-shot0002.jpg "Bliss OS running on Linux after a successful manual GRUB installation")
+{{< figure default=true src="mpv-shot0002.jpg" alt="Bliss OS running on a Linux PC after manual GRUB installation" caption="Bliss OS running on Linux after a successful manual GRUB installation" loading="eager" width="1366" height="768" >}}
 
 {{< alert >}}
 **Status (December 2026):** BlissLabs [paused public ISO releases](https://blissos.org/status.html) in August 2026. The builds on SourceForge are archives: they get no updates or official support, and will not upgrade to the next Bliss OS.
@@ -37,7 +58,7 @@ keywords:
 
 **Quick steps:** download the ISO → copy the boot files to `/blissos` → create the data folder → add the GRUB entries → update GRUB and reboot.
 
-### What is Bliss OS?
+## What is Bliss OS?
 
 Bliss OS is an Android-x86 based operating system designed to run natively on PCs and laptops. Unlike an emulator such as Android Studio AVD or Genymotion, it boots directly from your GRUB menu and runs Android on bare metal, without virtualization overhead.
 
@@ -292,7 +313,7 @@ Try adding `INPUT_FIXES=1` to the `linux` line in your GRUB entry.
 
 ### Apps crashing or not installing
 
-Some apps don't support x86 devices. Try [Aurora Store](https://auroraoss.com/) or ADB sideloading.
+Some apps don't support x86 devices. Try [Aurora Store](https://auroraoss.com/) or sideload with ADB using our [Advanced ADB Shell Commands for Android Devices](/tutorials/adb-shell-commands-android/) guide.
 
 ---
 
@@ -304,6 +325,8 @@ Once Bliss OS boots, check the following:
 2. **Network** — open the browser and load a webpage.
 3. **Google Play** (GApps variant) — sign in and install a test app.
 4. **Video playback** — play a YouTube video and check that it runs smoothly.
+
+**Related:** need to move APKs or files between your Linux host and an Android device? See [Mount Android Phone on Linux - File Transfer Guide](/tutorials/mount-android-phone-linux/).
 
 ---
 
@@ -321,4 +344,4 @@ sudo rm -r /blissos
 
 You now have Bliss OS on your Linux PC without a USB drive or repartitioning. You copied the boot files to `/blissos`, created a data folder for persistent storage and added GRUB entries for your hardware.
 
-If you run into issues not covered here, the [BlissOS XDA thread](https://forum.xda-developers.com/) and the official [BlissOS Telegram group](https://t.me/BlissROMs) are good places to get help.
+If you run into issues not covered here, the [BlissOS 16.x XDA thread](https://forum.xda-developers.com/t/bliss-os-x86_64-v2-for-pcs-16-x-development-beta-builds.4608697/) and the official [BlissOS Telegram group](https://t.me/BlissROMs) are good places to get help.
