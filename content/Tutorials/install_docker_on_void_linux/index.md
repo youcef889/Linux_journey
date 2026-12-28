@@ -27,7 +27,7 @@ Docker makes it easy to build, deploy, and manage containerized applications. In
 Before installing Docker, make sure you:
 
 * Have a working Void Linux system
-* Have sudo privileges
+* Have `doas` privileges (Void's default privilege tool; `sudo` works too if you installed and configured it — the commands below show `doas` with `sudo` noted where helpful)
 * Have an internet connection
 
 ### Update Your System
@@ -35,7 +35,7 @@ Before installing Docker, make sure you:
 First, update your package database and upgrade installed packages.
 
 ```bash
-sudo xbps-install -Su
+doas xbps-install -Su     # or: sudo xbps-install -Su
 ```
 
 If updates are available, confirm the installation and wait for the process to finish.
@@ -45,7 +45,7 @@ If updates are available, confirm the installation and wait for the process to f
 Install Docker using the XBPS package manager.
 
 ```bash
-sudo xbps-install -S docker
+doas xbps-install -S docker     # or: sudo xbps-install -S docker
 ```
 
 This command installs the Docker Engine and required dependencies.
@@ -55,7 +55,7 @@ This command installs the Docker Engine and required dependencies.
 Void Linux uses `runit` instead of `systemd`. To enable the Docker service, create a symbolic link to the service directory.
 
 ```bash
-sudo ln -s /etc/sv/docker /var/service/
+doas ln -s /etc/sv/docker /var/service/     # or: sudo ln -s ...
 ```
 
 ## Start and Check Docker Status
@@ -63,7 +63,7 @@ sudo ln -s /etc/sv/docker /var/service/
 Verify that the Docker service is running.
 
 ```bash
-sudo sv status docker
+doas sv status docker     # or: sudo sv status docker
 ```
 
 You should see output similar to:
@@ -72,19 +72,21 @@ You should see output similar to:
 run: docker: (pid 1234) 10s
 ```
 
-## Run Docker Without sudo
+## Run Docker Without `doas`/`sudo`
 
-By default, Docker commands require root privileges. Add your user to the `docker` group to run Docker commands without `sudo`.
+By default, the Docker daemon's Unix socket is owned by `root`, so Docker commands require `doas` or `sudo`. Add your user to the `docker` group to run Docker commands without elevation:
 
 ```bash
-sudo usermod -aG docker $USER
+doas usermod -aG docker "$USER"     # or: sudo usermod -aG docker "$USER"
 ```
 
-Apply the new group membership without rebooting.
+Log out and back in so the group membership applies to your whole session. `newgrp docker` activates it only in the current shell:
 
 ```bash
 newgrp docker
 ```
+
+> **Security warning:** According to the [official Docker post-installation documentation](https://docs.docker.com/engine/install/linux-postinstall/), the `docker` group grants **root-level privileges** — any process running as a member can access the Docker socket and, for example, mount the host filesystem into a container. Only add trusted users, and consider [Docker rootless mode](https://docs.docker.com/engine/security/rootless/) if you need stronger isolation.
 
 ## Verify Docker Installation
 
@@ -111,7 +113,7 @@ Void Linux is lightweight and fast, making it a good choice for containerized wo
 
 ### Docker Command Not Found
 
-Log out and log back in after adding your user to the Docker group.
+Check that the `docker` package is installed (`command -v docker`) and that `/usr/bin` is in your `PATH`. Group membership affects socket permissions, not command lookup; if you get `permission denied while trying to connect to the Docker daemon socket`, log out and back in after `usermod -aG docker` or run `newgrp docker`.
 
 ### Docker Service Not Running
 
@@ -124,7 +126,7 @@ ls -l /var/service/docker
 Restart the service if needed.
 
 ```bash
-sudo sv restart docker
+doas sv restart docker     # or: sudo sv restart docker
 ```
 
 ## Conclusion

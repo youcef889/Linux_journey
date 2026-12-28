@@ -24,7 +24,7 @@ Setting up **virtualization in Void Linux** using **KVM + QEMU + libvirt** is to
 
 ---
 
-## 1. **PrerDresden**
+## 1. **Prerequisites**
 ###  Check for hardware virtualization support
 ```bash
 egrep -c '(vmx|svm)' /proc/cpuinfo
