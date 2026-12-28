@@ -5,7 +5,7 @@ layaout: simple
 
 ### **Contact Us**
 
-Welcome to **My_Linux_Journey** – your go-to resource for learning Linux, exploring open-source software, and mastering system administration.  
+Welcome to **Linux_Journey** – your go-to resource for learning Linux, exploring open-source software, and mastering system administration.  
 
 Created by **Youcef**, this platform is dedicated to sharing **practical tutorials**, **in-depth Linux distro reviews**, **sysadmin tips**, and **scripting guides** to help you level up your tech skills.  
 
