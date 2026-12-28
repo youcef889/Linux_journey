@@ -1,14 +1,30 @@
-+++
-title = "Linux Init Systems Explained - SysVinit, systemd, runit"
-date = "2026-03-18T16:06:37+01:00"
-draft = true
-description = "Learn about Linux init systems. Covers SysVinit, systemd, runit, OpenRC, and their role in system boot process."
-summary = "Guide to Linux init systems. Explains SysVinit, systemd, runit, OpenRC, and how init systems bootstrap Linux systems."
-slug = "linux-init-systems"
-categories = ["Linux", "Boot", "Concepts"]
-tags = ["init", "systemd", "runit", "sysvinit", "boot-process"]
-keywords = ["linux init system", "systemd", "runit", "sysvinit", "boot process linux"]
-+++
+---
+title: Linux Init Systems Explained - SysVinit, systemd, runit
+slug: linux-init-systems
+description: Learn about Linux init systems. Covers SysVinit, systemd, runit,
+  OpenRC, and their role in system boot process.
+summary: Guide to Linux init systems. Explains SysVinit, systemd, runit, OpenRC,
+  and how init systems bootstrap Linux systems.
+date: 2026-03-18T16:06:37+01:00
+lastmod: 2026-12-28T09:13:00.000+01:00
+tags:
+  - init
+  - systemd
+  - runit
+  - sysvinit
+  - boot-process
+categories:
+  - Linux
+  - Boot
+  - Concepts
+keywords:
+  - linux init system
+  - systemd
+  - runit
+  - sysvinit
+  - boot process linux
+draft: true
+---
 
 
 # The  Init System
