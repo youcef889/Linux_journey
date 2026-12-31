@@ -42,7 +42,7 @@ Companies struggle with:
 * customs procedures
 * government approvals
 
-These processes can take a long time and slow business operations. ([ASJP](https://asjp.cerist.dz/en/downArticle/181/14/2/281630?utm_source=chatgpt.com "Economics Financial Banking & Management Journal"))
+These processes can take a long time and slow business operations. ([ASJP](https://asjp.cerist.dz/en/downArticle/181/14/2/281630 "Economics Financial Banking & Management Journal"))
 
 **Opportunity**
 Build solutions like:
@@ -61,7 +61,7 @@ Reasons:
 
 * strict bank requirements
 * few venture capital investors
-* limited startup ecosystem ([ASJP](https://asjp.cerist.dz/en/downArticle/181/14/2/281630?utm_source=chatgpt.com "Economics Financial Banking & Management Journal"))
+* limited startup ecosystem ([ASJP](https://asjp.cerist.dz/en/downArticle/181/14/2/281630 "Economics Financial Banking & Management Journal"))
 
 **Opportunity**
 Products to build:
@@ -80,7 +80,7 @@ Problems include:
 
 * unreliable internet in some areas
 * low adoption of digital tools
-* weak telecom infrastructure ([ASJP](https://asjp.cerist.dz/en/downArticle/617/6/2/230157?utm_source=chatgpt.com "Journal of Contemporary Business and Economic Studies  Vol.(06) No.(02) (2023)"))
+* weak telecom infrastructure ([ASJP](https://asjp.cerist.dz/en/downArticle/617/6/2/230157 "Journal of Contemporary Business and Economic Studies  Vol.(06) No.(02) (2023)"))
 
  **Opportunity**
 Build:
@@ -99,7 +99,7 @@ Problems:
 
 * weak transportation infrastructure
 * high delivery costs
-* difficulty reaching rural areas ([ASJP](https://asjp.cerist.dz/en/downArticle/617/6/2/230157?utm_source=chatgpt.com "Journal of Contemporary Business and Economic Studies  Vol.(06) No.(02) (2023)"))
+* difficulty reaching rural areas ([ASJP](https://asjp.cerist.dz/en/downArticle/617/6/2/230157 "Journal of Contemporary Business and Economic Studies  Vol.(06) No.(02) (2023)"))
 
  **Opportunity**
 Build:
@@ -120,7 +120,7 @@ This creates problems for:
 * online services
 * subscriptions
 
-Community discussions also highlight that **payment systems and trust online are still difficult** in Algeria. ([Reddit](https://www.reddit.com/r/algeria/comments/1qutjo5/what_are_the_problems_in_algeria_that_can_be/?utm_source=chatgpt.com "What Are The Problems in Algeria That can Be Solved With software"))
+Community discussions also highlight that **payment systems and trust online are still difficult** in Algeria. ([Reddit](https://www.reddit.com/r/algeria/comments/1qutjo5/what_are_the_problems_in_algeria_that_can_be/ "What Are The Problems in Algeria That can Be Solved With software"))
 
  **Opportunity**
 Build:
@@ -137,7 +137,7 @@ Companies importing goods face:
 
 * customs delays
 * complex import rules
-* currency exchange restrictions ([NABC](https://nabc.nl/doing-business-in-africa/focus-countries/algeria/?utm_source=chatgpt.com "Algeria - NABC"))
+* currency exchange restrictions ([NABC](https://nabc.nl/doing-business-in-africa/focus-countries/algeria/ "Algeria - NABC"))
 
  **Opportunity**
 Build:
@@ -154,7 +154,7 @@ Companies struggle to find:
 
 * skilled engineers
 * experienced developers
-* technical specialists ([prezi.com](https://prezi.com/p/3q_gkt3b_ft3/challenges-and-opportunities-for-startups-in-algeria/?utm_source=chatgpt.com "Challenges and Opportunities for Startups in Algeria by UnHuman on Prezi"))
+* technical specialists ([prezi.com](https://prezi.com/p/3q_gkt3b_ft3/challenges-and-opportunities-for-startups-in-algeria/ "Challenges and Opportunities for Startups in Algeria by UnHuman on Prezi"))
 
  **Opportunity**
 Build:

@@ -1,0 +1,23 @@
+{{/* Ownership verification signal for Google AdSense (safe on every page; does not load ads). */}}
+{{ with site.Params.advertisement.adsenseClient }}
+  <meta name="google-adsense-account" content="{{ . }}">
+{{ end }}
+
+{{/* Thin taxonomy/term/author archive pages are link lists, not substantive content.
+    Mark them noindex so Google does not treat them as low-value landing pages. */}}
+{{ if or (eq .Kind "taxonomy") (eq .Kind "term") .Params.noindex }}
+  <meta name="robots" content="noindex, follow">
+{{ end }}
+
+{{/* Load AdSense ONLY on original, long-form article pages. Tag/category/author archives,
+    homepage, contact/about and legal pages never request ads. */}}
+{{- $adsenseClient := site.Params.advertisement.adsenseClient -}}
+{{- $showAds := and .IsPage $adsenseClient (not .Params.noads) (in (slice "tutorials" "linux" "blog") .Section) (ge .WordCount 650) -}}
+{{ if $showAds }}
+  <script>
+    (adsbygoogle = window.adsbygoogle || []).pauseAdRequests = 1;
+  </script>
+  <script async
+    src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ $adsenseClient }}"
+    crossorigin="anonymous"></script>
+{{ end }}

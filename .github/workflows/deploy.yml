@@ -57,4 +57,4 @@ jobs:
 
       - name: Notify IndexNow
         run: |
-          curl "https://api.indexnow.org/indexnow?url=https://www.linuxjourney.blog/&key=ff2a70b473e20969a845c400cb490a43"
+          curl "https://api.indexnow.org/indexnow?url=https://linuxjourney.blog/&key=ff2a70b473e20969a845c400cb490a43"

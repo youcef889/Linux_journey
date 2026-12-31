@@ -232,11 +232,11 @@ These are realistic projects **a small team or even a solo developer could build
 * **software startups that succeeded in Algeria**
 * **how to validate a startup idea before building it** (very important).
 
-[1]: https://algeriainvest.com/AlgeriaIC/public/en/premium-news/le-commerce-entre-promesses-economiques-et-defis-reglementaires-un-secteur-en-plein-essor?utm_source=chatgpt.com "E-commerce between economic promise and regulatory... | Algeria Invest"
-[2]: https://symloop.com/blog/logiciel-gestion-livraison-distribution-algerie-2026/?utm_source=chatgpt.com "Delivery Management Software Algeria 2026 | Distribution & Fleet | Symloop"
-[3]: https://docuclair.com/blogs/digitalizing-smes-in-algeria?utm_source=chatgpt.com "Digital Transformation Algeria: Why DMS Is Key for SME Growth - DocuClair"
-[4]: https://selecaoppge.unb.br/read/1byc2jq/unb-e-commerce-in-algeria-opportunities-and-growth-1767647443?utm_source=chatgpt.com "E-commerce In Algeria: Opportunities & Growth"
-[5]: https://digitalarabia.network/media/pages/articles/grab-a-coffee-read/da075f7bd5-1617783451/strategy_paper_algerien_20210406.pdf?utm_source=chatgpt.com "DZGITAL 
+[1]: https://algeriainvest.com/AlgeriaIC/public/en/premium-news/le-commerce-entre-promesses-economiques-et-defis-reglementaires-un-secteur-en-plein-essor "E-commerce between economic promise and regulatory... | Algeria Invest"
+[2]: https://symloop.com/blog/logiciel-gestion-livraison-distribution-algerie-2026/ "Delivery Management Software Algeria 2026 | Distribution & Fleet | Symloop"
+[3]: https://docuclair.com/blogs/digitalizing-smes-in-algeria "Digital Transformation Algeria: Why DMS Is Key for SME Growth - DocuClair"
+[4]: https://selecaoppge.unb.br/read/1byc2jq/unb-e-commerce-in-algeria-opportunities-and-growth-1767647443 "E-commerce In Algeria: Opportunities & Growth"
+[5]: https://digitalarabia.network/media/pages/articles/grab-a-coffee-read/da075f7bd5-1617783451/strategy_paper_algerien_20210406.pdf "DZGITAL 
 TRANSFORMATION 
 IN ALGERIA
 Assessing Digi"

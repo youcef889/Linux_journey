@@ -1,30 +1,50 @@
 ---
 title: "Terms and Conditions"
-date: 2026-07-03
+date: 2026-12-28
+lastmod: 2026-12-28
 draft: false
 showTableOfContents: false
+showDate: false
+showDateUpdated: false
+showWordCount: false
+showReadingTime: false
+showTaxonomies: false
+showAuthor: false
+showAuthorBottom: false
 ---
 
-## Welcome to Linux Journey
+**Last updated: 28 December 2026**
 
-These terms and conditions outline the rules and regulations for the use of Linux Journey's Website, located at linuxjourney.blog.
+## Acceptance of Terms
 
-By accessing this website we assume you accept these terms and conditions. Do not continue to use Linux Journey if you do not agree to take all of the terms and conditions stated on this page.
+These Terms and Conditions govern your use of My Linux Journey (`https://linuxjourney.blog`), a personal educational website published by Bouaissi Youcef. By accessing or using this website, you agree to these terms. If you do not agree, please do not use the site.
 
-## Technical Tutorials & Configuration Disclaimer
-The content provided on Linux Journey is strictly for educational, informational, and reference purposes. 
+## Educational Purpose and Technical Disclaimer
 
-* **No Warranties:** All tutorials, command snippets, system modifications, scripts, and configuration guides are provided "as-is" without any express or implied warranties.
-* **Risk Allocation:** Modifying operating system components, kernel parameters, initialization scripts, or software flags carries inherent risks of system instability or data loss. You execute all code blocks and instructions at your own discretion and risk.
-* **Limitation of Liability:** In no event shall Linux Journey or its authors be held liable for any data loss, system downtime, hardware failure, or financial damage resulting from the use or inability to use the instructions provided on this site.
+All tutorials, command snippets, scripts, configuration examples, and system modification guides on this website are provided strictly for educational, informational, and reference purposes.
+
+- **No warranties:** Content is provided "as is", without express or implied warranties of accuracy, fitness for a particular purpose, or completeness. Software versions, package names, and commands change over time.
+- **Your responsibility:** Modifying operating systems, kernels, bootloaders, initialization services, firewalls, or system packages carries a risk of instability or data loss. Review the commands, back up your data, and execute them at your own discretion and risk.
+- **Limitation of liability:** To the fullest extent permitted by law, the author shall not be liable for any data loss, downtime, hardware damage, or other damages arising from the use or inability to use the instructions published here.
 
 ## Intellectual Property Rights
-Unless otherwise stated, Linux Journey and/or its licensors own the intellectual property rights for all material on Linux Journey. All intellectual property rights are reserved. You may access this from Linux Journey for your own personal use subjected to restrictions set in these terms and conditions.
 
-You must not:
-* Republish material from Linux Journey without explicit proper source attribution.
-* Sell, rent, or sub-license material from Linux Journey.
-* Reproduce, duplicate, or copy material from Linux Journey for commercial monetization outside approved affiliate/ad networks.
+Unless otherwise stated, the original written content, layout, and graphics on this website belong to My Linux Journey. You may read, print, and share links to this content for personal, non-commercial use with proper attribution.
 
-## Content Liability
-We shall not be held responsible for any content that appears on your website if you link back to us. You agree to protect and defend us against all claims that are rising on your website.
+You may not republish the full text of articles, sell or sublicense the content, or copy and repost it on another website without written permission. Third-party trademarks, distributions, and software mentioned in tutorials belong to their respective owners; please refer to their own licenses.
+
+## Advertising and monetization
+
+This website may display advertisements served by Google AdSense. Advertising helps cover hosting and maintenance costs and does not influence the technical recommendations made in tutorials. See our [Privacy Policy](/privacy-policy/) for details on cookies, ad personalization, and your consent choices.
+
+## External Links
+
+Articles frequently link to official documentation, distribution handbooks, and third-party projects. These links are provided for convenience and reference. We do not control, endorse, or assume responsibility for the content, availability, or privacy practices of external websites.
+
+## Changes to These Terms
+
+We may update these Terms and Conditions from time to time. The current version will always be published on this page with an updated date. Continued use of the website after changes constitutes acceptance of the revised terms.
+
+## Contact
+
+Questions about these terms can be sent through our [Contact page](/contact_us/) or to `youcef7770@gmail.com`.

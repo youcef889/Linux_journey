@@ -1,13 +1,12 @@
 ---
 description: Collection of tested tutorials covering Linux system
-  administration,Void Linux, Alpine Linux, Android development, virtualization,
+  administration, Void Linux, Alpine Linux, Android development, virtualization,
   and more.
 categories: []
 draft: false
 series_order: 6
-summary: Comprehensive tutorials section with tested guides on Linux
-  administration, distro installations, virtualization, Android custom ROMs,
-  development tools, and productivity tips.
+summary: Comprehensive tutorials with tested guides on Linux administration,
+  distro installations, virtualization, Android development, and productivity tools.
 keywords:
   - linux tutorial
   - void linux guide

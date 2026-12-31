@@ -3,17 +3,17 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   {{/* ============================================
-       FILTER 1: Skip empty taxonomies (orphan pages)
+       FILTER 1: Skip all taxonomy/term/author archives (thin link lists, noindexed)
        FILTER 2: Skip draft/private pages
        FILTER 3: Skip utility/section index pages with no unique content
        ============================================ */}}
 
   {{ range .Pages }}
-    {{ $isEmptyTaxonomy := and (or (eq .Kind "taxonomy") (eq .Kind "term")) (eq (len .Pages) 0) }}
+    {{ $isTaxonomyArchive := or (eq .Kind "taxonomy") (eq .Kind "term") }}
     {{ $isNoIndex := or .Params.private .Params.noindex .Draft }}
     {{ $isThinUtility := and (eq .Kind "section") (not .Content) (eq (len .RegularPages) 0) }}
 
-    {{ if and (not $isEmptyTaxonomy) (not $isNoIndex) (not $isThinUtility) }}
+    {{ if and (not $isTaxonomyArchive) (not $isNoIndex) (not $isThinUtility) }}
 
     <url>
       <loc>{{ .Permalink }}</loc>

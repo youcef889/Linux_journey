@@ -9,7 +9,7 @@ colorScheme = "princess"
 defaultAppearance = "dark" # valid options: light or dark
 autoSwitchAppearance = true
 
-enableA11y = false
+enableA11y = true
 enableSearch = true
 enableCodeCopy = true
 
@@ -149,9 +149,9 @@ forgejoDefaultServer = "https://v11.next.forgejo.org"
 
 [umamiAnalytics]
    websiteid = "df53099f-c8f6-4b9d-b122-0f125e4a9589"
-   domain = "linuxjourney.blog"
+   domain = "cloud.umami.is"
    enableTrackEvent = true
-   doNotTrack = false
+   doNotTrack = true
 
 [selineAnalytics]
   # token = "XXXXXX"
@@ -176,4 +176,6 @@ forgejoDefaultServer = "https://v11.next.forgejo.org"
   # userId = ""
 
 [advertisement]
-    adsense = "ca-pub-4459294955088480"
+    # AdSense is loaded only on substantive article pages via
+    # layouts/partials/extend-head-uncached.html (never on tag/category/legal pages).
+    adsenseClient = "ca-pub-4459294955088480"

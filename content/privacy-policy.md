@@ -1,172 +1,98 @@
 ---
 title: Privacy Policy
-date: 2026-07-03
+date: 2026-12-28
+lastmod: 2026-12-28
 draft: false
 showTableOfContents: false
+showDate: false
+showDateUpdated: false
+showWordCount: false
+showReadingTime: false
+showTaxonomies: false
+showAuthor: false
+showAuthorBottom: false
 ---
-# Privacy Policy
 
-**Last updated: December 28, 2026**
+**Last updated: 28 December 2026**
 
 ## 1. Introduction
 
-Welcome to Linux Journey (https://linuxjourney.blog).
+Welcome to My Linux Journey (`https://linuxjourney.blog`), a personal educational website about Linux, open-source software, system administration, scripting, and self-hosting.
 
-At Linux Journey, we respect the privacy of our visitors. This Privacy Policy explains what information may be collected when you visit our website, how that information is used, and the choices available to you.
-
-Our website provides Linux tutorials, technical guides, system administration resources, open-source software information, and educational content.
-
-If you have questions about this Privacy Policy, please contact us through our Contact page.
+This Privacy Policy explains what information may be collected when you visit the site, why it is collected, and the choices available to you. If you have questions, please use our [Contact page](/contact_us/).
 
 ## 2. Information We Collect
 
-When you visit Linux Journey, certain information may be collected automatically, including:
+When you visit the site, certain technical information may be collected automatically:
 
-- Internet Protocol (IP) address.
-- Browser type and version.
-- Operating system and device information.
-- Internet Service Provider (ISP).
-- Date and time of your visit.
-- Referring and exit pages.
-- Pages visited and interactions with website content.
+- IP address, browser type and version, operating system and device information.
+- Date and time of your visit, referring and exit pages, and pages viewed.
+- Interactions with website content, such as links clicked.
 
-This information may be collected through server logs, analytics services, and cookies.
+If you contact us directly by email, we receive the name, email address, and message you choose to send. If you subscribe to the newsletter, we receive the email address you submit.
 
-If you contact us directly, we may also receive information such as your name, email address, and the contents of your message.
+We use this information only to operate, secure, and improve the website, to respond to messages, and to deliver the newsletter you requested. We do not sell your personal information.
 
-We only use information for legitimate website operations and the purposes described in this policy.
+## 3. Server Logs
 
-## 3. Log Files
-
-Linux Journey follows standard procedures for using server log files.
-
-These files may record visitor activity, including IP addresses, browser information, ISP details, timestamps, referring pages, and other technical information.
-
-Log information is used to:
-
-- Maintain website security.
-- Monitor website performance.
-- Troubleshoot technical problems.
-- Understand website traffic.
-- Improve the quality and accessibility of our content.
-
-Server logs are not intended to identify individual visitors for advertising purposes.
+Our hosting provider (GitHub Pages / Fastly) keeps standard server logs that may include IP addresses, browser details, timestamps, and referring URLs. These logs are used for security, performance monitoring, troubleshooting, and understanding general traffic trends. Server logs are not used to build advertising profiles.
 
 ## 4. Cookies and Similar Technologies
 
-Linux Journey and certain third-party services may use cookies and similar technologies.
+Cookies are small text files stored by your browser. This site may use:
 
-Cookies are small text files stored on your device that help websites remember information about your visit.
+- **Preference cookies** to remember your appearance setting (light or dark) and your cookie consent choice.
+- **Analytics cookies or similar identifiers** from our privacy-focused analytics provider, as described below.
+- **Advertising cookies** from Google and its partners only when you accept advertising in the consent banner.
 
-They may be used for:
+You can manage or delete cookies through your browser settings at any time. Disabling cookies may affect some website features.
 
-- Website functionality and security.
-- Remembering visitor preferences.
-- Understanding website traffic.
-- Measuring advertising performance.
-- Delivering personalized or non-personalized advertisements, depending on your choices and applicable requirements.
+## 5. Analytics
 
-You can manage or disable cookies through your browser settings.
+We use **Umami** (`cloud.umami.is`), a privacy-focused, cookieless analytics service, to measure page views and understand which tutorials are useful. Umami does not use advertising cookies and does not track you across other websites. We have enabled Do Not Track handling so visitors who send a Do Not Track signal are not tracked.
 
-Disabling certain cookies may affect some website functionality.
+We do **not** use Google Analytics on this website.
 
-## 5. Google AdSense and Advertising Partners
+## 6. Google AdSense and Advertising Partners
 
-Linux Journey may use Google AdSense and other advertising services to display advertisements.
+This website is monetized with **Google AdSense**. Ads are requested only on long-form tutorial and article pages, and only after you make a choice in the cookie consent banner:
 
-Third-party advertising providers, including Google, may use cookies, device identifiers, and similar technologies to:
+- **Accept:** Google may serve personalized ads using cookies and device identifiers, subject to your browser and Google settings.
+- **Decline:** ad requests are paused and no Google advertising cookies are set for that choice.
 
-- Display advertisements.
-- Measure advertising performance.
-- Prevent advertising fraud.
-- Limit repeated advertisements.
-- Personalize advertising based on browsing activity, where permitted.
+Third-party advertising providers, including Google, may use cookies and similar technologies to display ads, measure ad performance, prevent fraud, limit repeated ads, and personalize ads where permitted.
 
-Google may use information about your visits to this and other websites to provide advertising services.
+Google may use information about your visits to this and other websites to provide advertising services. You can learn more about Google's advertising practices at [Google Technologies: Ads](https://policies.google.com/technologies/ads), manage ad personalization in [My Ad Center](https://myadcenter.google.com/), or opt out of certain personalized advertising through industry tools such as [aboutads.info](https://www.aboutads.info/choices/) and [youronlinechoices.eu](https://www.youronlinechoices.eu/).
 
-For more information about Google's advertising practices, visit:
+We do not control the data practices of third-party ad providers. You can change your choice at any time using the **Cookie & advertising settings** link in the footer.
 
-https://policies.google.com/technologies/ads
+## 7. Newsletter
 
-You can manage certain Google advertising settings through:
+If you subscribe to the email newsletter, your email address is submitted to our newsletter form handler (a Google Apps Script web app backed by a spreadsheet) solely to send you new tutorial notifications. We do not share your email address with advertisers. Every email includes a way to unsubscribe, and you can also contact us to have your address removed.
 
-https://myadcenter.google.com/
+## 8. Third-Party Links
 
-You may also be able to opt out of certain personalized advertising through industry-supported privacy tools.
-
-Linux Journey does not directly control the cookies or data collection practices of third-party advertising providers.
-
-## 6. Google Analytics
-
-Linux Journey may use Google Analytics to understand how visitors interact with our website.
-
-Google Analytics may collect information such as:
-
-- Pages visited.
-- Time spent on pages.
-- Browser and device information.
-- Approximate geographic information.
-- Website navigation and interaction data.
-
-We use this information to analyze website traffic, improve our tutorials, and enhance the visitor experience.
-
-For more information about how Google processes information, visit:
-
-https://policies.google.com/privacy
-
-You can also use the Google Analytics Opt-out Browser Add-on:
-
-https://tools.google.com/dlpage/gaoptout
-
-## 7. Third-Party Privacy Policies
-
-This Privacy Policy applies only to Linux Journey.
-
-Other websites, advertising providers, and third-party services linked from our website have their own privacy policies.
-
-We encourage visitors to review the privacy policies of those services to understand their data collection and processing practices.
-
-Linux Journey cannot control the privacy practices of external websites.
-
-## 8. Data Retention and Security
-
-We retain information only for as long as reasonably necessary for the purposes described in this policy, including website administration, security, analytics, and legal obligations.
-
-We take reasonable measures to protect information from unauthorized access, disclosure, alteration, or destruction.
-
-However, no method of internet transmission or electronic storage is completely secure.
+Our tutorials link to external resources such as official Linux distributions, documentation, and software projects. This Privacy Policy applies only to `linuxjourney.blog`. Please review the privacy policies of external sites before providing them with information.
 
 ## 9. Your Privacy Rights
 
-Depending on your location and applicable privacy laws, you may have rights concerning your personal information, including:
+Depending on where you live, you may have rights regarding your personal information, including:
 
-- Requesting access to personal information.
-- Requesting correction of inaccurate information.
-- Requesting deletion of personal information where applicable.
-- Objecting to certain processing activities.
-- Withdrawing consent where processing is based on consent.
+- Accessing, correcting, or deleting personal information we hold about you.
+- Objecting to certain processing activities or withdrawing consent.
+- Opting out of personalized advertising or the "sale" or "sharing" of personal information under applicable U.S. state laws (CCPA/CPRA).
+- Not being discriminated against for exercising these rights.
 
-To exercise applicable rights, contact us through our Contact page.
+To exercise any applicable right, contact us through our [Contact page](/contact_us/) or email `youcef7770@gmail.com`.
 
-## 10. Children's Information
+## 10. Children's Privacy
 
-Linux Journey does not knowingly collect personal information from children without appropriate authorization.
+This website is intended for a general technical audience and is not directed to children under 13 (or under 16 in jurisdictions with a higher digital consent age). We do not knowingly collect personal information from children. If you believe a child has provided personal information, please contact us so we can remove it.
 
-If you believe that a child has provided personal information through our website, please contact us so that we can investigate and take appropriate action.
+## 11. Changes to This Policy
 
-## 11. Changes to This Privacy Policy
-
-We may update this Privacy Policy from time to time to reflect changes in our website, services, legal requirements, or privacy practices.
-
-Any updates will be published on this page with a revised last-updated date.
-
-We encourage visitors to review this page periodically.
+We may update this Privacy Policy when our practices or legal requirements change. Updates will be published on this page with a revised "Last updated" date.
 
 ## 12. Contact Us
 
-If you have questions, concerns, or requests regarding this Privacy Policy, please contact us through our website:
-
-**Website:** https://linuxjourney.blog
-
-**Contact page:** https://linuxjourney.blog/contact/
-
+For questions, concerns, or privacy requests, visit our [Contact page](/contact_us/) or email `youcef7770@gmail.com`.

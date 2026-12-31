@@ -1,26 +1,34 @@
 ---
 title: Contact Us
-layaout: simple
+layout: simple
+date: 2026-07-03
+showDate: false
+showDateUpdated: false
+showWordCount: false
+showReadingTime: false
+showTaxonomies: false
+showAuthorBottom: false
 ---
 
 ### **Contact Us**
 
-Welcome to **Linux_Journey** – your go-to resource for learning Linux, exploring open-source software, and mastering system administration.  
+Welcome to **My Linux Journey** — a practical resource for learning Linux, exploring open-source software, and mastering system administration.
 
-Created by **Youcef**, this platform is dedicated to sharing **practical tutorials**, **in-depth Linux distro reviews**, **sysadmin tips**, and **scripting guides** to help you level up your tech skills.  
+Created by **Bouaissi Youcef**, this site shares hands-on tutorials, distro setup guides, sysadmin tips, scripting examples, and troubleshooting notes covering:
 
-Whether you’re just starting out or already an experienced user, here you’ll find valuable content on:
+- Linux command-line tutorials and shell tricks
+- Bash and Python scripting for automation
+- Server setup guides and system administration practices
+- Open-source tools focused on privacy and performance
+- Self-hosted applications and home lab setups
+- Troubleshooting real-world Linux issues
 
-- Linux command-line tutorials and shell tricks  
-- Bash and Python scripting for automation  
-- Server setup guides and system administration practices  
-- Open-source tools focused on privacy and performance  
-- Self-hosted applications and home lab setups  
-- Troubleshooting real-world Linux issues  
+We'd love to hear from you! Whether you have a question about a tutorial, spotted a command that needs updating, want to suggest a topic, or are interested in collaborating, please get in touch. Your feedback helps improve the site for the whole Linux community.
 
-We’d love to hear from you!  
-Whether you have questions, feedback, or collaboration ideas, don’t hesitate to get in touch. Your thoughts help us improve and continue building a helpful resource for the Linux community.  
+**Email:** [youcef7770@gmail.com](mailto:youcef7770@gmail.com)
 
- **Let’s connect and continue the journey together!**
+**GitHub:** [youcef889](https://github.com/youcef889)
 
-Email : youcef7770@gmail.com
+**YouTube:** [@My_linux_Journey](https://youtube.com/@My_linux_Journey)
+
+For privacy questions or requests, please also see our [Privacy Policy](/privacy-policy/).

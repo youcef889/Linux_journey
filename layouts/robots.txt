@@ -1,13 +1,7 @@
 User-agent: *
 Allow: /
 
-{{/* Block empty taxonomy pages from being crawled independently */}}
-{{ range $taxonomy, $terms := .Site.Taxonomies }}
-  {{ range $term, $pages := $terms }}
-    {{ if eq (len $pages) 1 }}
-Disallow: /{{ $taxonomy }}/{{ $term | urlize }}/
-    {{ end }}
-  {{ end }}
-{{ end }}
+{{/* Taxonomy/term/author archives are marked noindex in extend-head-uncached.html
+    instead of being blocked here, so Google can see and honor the noindex directive. */}}
 
 Sitemap: {{ "sitemap.xml" | absURL }}
